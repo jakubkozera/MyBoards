@@ -176,6 +176,23 @@ namespace MyBoards.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("WorkItemStates");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Value = "To Do"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Value = "Doing"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Value = "Done"
+                        });
                 });
 
             modelBuilder.Entity("MyBoards.Entities.WorkItemTag", b =>
