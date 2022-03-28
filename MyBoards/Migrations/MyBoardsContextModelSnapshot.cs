@@ -100,6 +100,33 @@ namespace MyBoards.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Value = "Web"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Value = "UI"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Value = "Desktop"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Value = "API"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Value = "Service"
+                        });
                 });
 
             modelBuilder.Entity("MyBoards.Entities.User", b =>
