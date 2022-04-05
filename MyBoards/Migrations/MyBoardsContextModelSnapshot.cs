@@ -146,6 +146,17 @@ namespace MyBoards.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("MyBoards.Entities.ViewModels.TopAuthor", b =>
+                {
+                    b.Property<string>("FullName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("WorkItemsCreated")
+                        .HasColumnType("int");
+
+                    b.ToView("View_TopAuthors");
+                });
+
             modelBuilder.Entity("MyBoards.Entities.WorkItem", b =>
                 {
                     b.Property<int>("Id")
@@ -297,7 +308,7 @@ namespace MyBoards.Migrations
                     b.HasOne("MyBoards.Entities.User", "Author")
                         .WithMany("Comments")
                         .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.NoAction)
+                        .OnDelete(DeleteBehavior.ClientCascade)
                         .IsRequired();
 
                     b.HasOne("MyBoards.Entities.WorkItem", "WorkItem")
