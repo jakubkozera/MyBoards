@@ -300,6 +300,29 @@ namespace MyBoards.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.OwnsOne("MyBoards.Entities.Coordinate", "Coordinate", b1 =>
+                        {
+                            b1.Property<Guid>("AddressId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<decimal?>("Latitude")
+                                .HasPrecision(18, 7)
+                                .HasColumnType("decimal(18,7)");
+
+                            b1.Property<decimal?>("Longitude")
+                                .HasPrecision(18, 7)
+                                .HasColumnType("decimal(18,7)");
+
+                            b1.HasKey("AddressId");
+
+                            b1.ToTable("Addresses");
+
+                            b1.WithOwner()
+                                .HasForeignKey("AddressId");
+                        });
+
+                    b.Navigation("Coordinate");
+
                     b.Navigation("User");
                 });
 
